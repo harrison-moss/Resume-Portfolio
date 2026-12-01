@@ -1144,3 +1144,152 @@ footer {
 		padding-top: 0.35rem;
 	}
 }
+
+/* Projects page, cover letter and reflection */
+.page-lead {
+	max-width: 40rem;
+	margin-bottom: 0;
+	font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.section-more {
+	margin: 2rem 0 0;
+}
+
+.jump-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 1.5rem;
+	margin-top: 2rem;
+	font-family: var(--mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.jump-links a {
+	color: var(--muted);
+	transition: color 200ms ease;
+}
+
+.jump-links a:hover,
+.jump-links a:focus-visible {
+	color: var(--purple);
+}
+
+.project-group {
+	scroll-margin-top: 2rem;
+}
+
+.group-heading {
+	margin-bottom: 2rem;
+}
+
+.group-heading h2 {
+	margin-bottom: 0.5rem;
+}
+
+.group-heading p {
+	max-width: 40rem;
+	margin: 0;
+}
+
+.project-links {
+	margin: 1.25rem 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+}
+
+.project-link-pending {
+	color: var(--muted);
+	font-family: var(--mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* Placeholder for content that has not been added yet */
+.todo-note {
+	border-style: dashed;
+}
+
+.todo-note .tags {
+	color: var(--purple);
+}
+
+.letter {
+	max-width: 42rem;
+}
+
+.letter p {
+	margin-bottom: 1.25rem;
+	font-size: clamp(1rem, 1.8vw, 1.15rem);
+}
+
+.letter .letter-sign {
+	margin-top: 2rem;
+}
+
+.reflection-outline {
+	max-width: 42rem;
+	padding: 1.75rem;
+}
+
+.reflection-outline ul {
+	margin: 1rem 0 0;
+	padding-left: 1.15rem;
+	color: #aaaab0;
+}
+
+.reflection-outline li {
+	margin-bottom: 0.5rem;
+}
+
+/* Cover letter layout: blank line between blocks, as in a business letter */
+.letter .letter-block {
+	margin-bottom: 1.75rem;
+}
+
+.letter-list {
+	margin: 0 0 1.25rem;
+	padding-left: 1.15rem;
+	color: #aaaab0;
+	font-size: clamp(1rem, 1.8vw, 1.15rem);
+}
+
+.letter-list li {
+	margin-bottom: 0.6rem;
+	padding-left: 0.25rem;
+}
+
+.letter-list strong {
+	color: var(--white);
+	font-weight: 500;
+}
+
+.letter .letter-sign {
+	margin-bottom: 0;
+}
+
+.letter .letter-signature {
+	margin: 1.5rem 0;
+	color: var(--muted);
+	font-style: italic;
+}
+
+/* Letterhead, as on the example letter */
+.letter .letter-name {
+	margin-bottom: 0.4rem;
+	color: var(--white);
+	font-size: clamp(1.8rem, 4vw, 2.6rem);
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+.letter .letter-contact {
+	color: var(--muted);
+	font-size: 0.95rem;
+}
