@@ -1,5 +1,6 @@
-/* Fonts are loaded from <link> tags in index.html (faster than @import). */
-
+/* ==========================================================================
+   1. Variables and Global Reset because computers are really stupid when stupid people(Me) are trying to get them to work.
+   ========================================================================== */
 :root {
 	color-scheme: dark;
 	--void: #050505;
@@ -10,7 +11,6 @@
 	--white: #f4f4f5;
 	--purple: #b98adb;
 	--mono: 'DM Mono', monospace;
-	/* Futura where installed (Apple devices), Jost (a free Futura-style font) everywhere else */
 	--sans: 'Futura', 'Futura PT', 'Jost', 'Century Gothic', sans-serif;
 }
 
@@ -39,16 +39,6 @@ body {
 ::selection {
 	color: var(--void);
 	background: var(--white);
-}
-
-a {
-	color: inherit;
-	text-decoration: none;
-	transition: color 180ms ease, opacity 180ms ease, border-color 180ms ease;
-}
-
-a:hover {
-	color: #bdbdc4;
 }
 
 img,
@@ -88,7 +78,121 @@ header {
 	z-index: 2;
 }
 
-/* Skip link (visible only on keyboard focus) */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+:focus-visible {
+	outline: 2px solid var(--white);
+	outline-offset: 4px;
+}
+
+/* ==========================================================================
+   2. Typography(Son, I'm the Futura merchant) and Links and stuff
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+p {
+	margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 500;
+	line-height: 1.06;
+	letter-spacing: -0.04em;
+}
+
+h1 {
+	max-width: 1000px;
+	margin-bottom: 1.5rem;
+	font-size: clamp(2.75rem, 6vw, 5rem);
+}
+
+h2 {
+	margin-bottom: 2rem;
+	font-size: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+h3 {
+	font-size: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+p {
+	color: #aaaab0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	transition: color 180ms ease, opacity 180ms ease, border-color 180ms ease;
+}
+
+a:hover {
+	color: #bdbdc4;
+}
+
+.eyebrow,
+.tag,
+.tags,
+.label,
+.overline {
+	color: var(--muted);
+	font-family: var(--mono);
+	font-size: 0.72rem;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.eyebrow {
+	margin-bottom: 1.5rem;
+}
+
+.eyebrow::before {
+	display: inline-block;
+	width: 1.8rem;
+	height: 1px;
+	margin: 0 0.7rem 0.25rem 0;
+	background: currentColor;
+	content: '';
+}
+
+.text-link {
+	padding-bottom: 0.15rem;
+	border-bottom: 1px solid var(--line);
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+
+.text-link:hover {
+	border-color: var(--white);
+	color: var(--white);
+}
+
+.page-lead {
+	max-width: 40rem;
+	margin-bottom: 0;
+	font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.section-more {
+	margin: 2rem 0 0;
+}
+
+/* ==========================================================================
+   3. Navbar and Accessabdfasdfility
+   ========================================================================== */
 .skip-link {
 	position: absolute;
 	top: -4rem;
@@ -109,7 +213,6 @@ header {
 	top: 1rem;
 }
 
-/* Navigation */
 nav {
 	display: flex;
 	align-items: center;
@@ -120,15 +223,12 @@ nav {
 	--nav-line: 6px;
 	min-height: 96px;
 	margin: 0;
-	/* keeps the content lined up with the 1200px page column */
 	padding-inline: max(1.5rem, calc((100% - 1200px) / 2));
 	border: 0;
 	border-bottom-left-radius: var(--nav-radius);
 	background: #000;
 }
 
-/* The line: a stroke of constant thickness that starts at the top of the page,
-   runs down the left edge, follows the curve and continues along the bottom. */
 nav::after {
 	position: absolute;
 	inset: 0;
@@ -179,12 +279,9 @@ nav ul,
 	color: var(--purple);
 }
 
-/* Nav links: on hover the text turns purple and a black pill with a
-   white outline appears. The outline is always there but transparent,
-   so nothing shifts when it shows up. */
 .nav-links {
 	gap: clamp(0.15rem, 1vw, 0.5rem);
-	margin-right: -1.1rem; /* keeps the last link's text on the page edge */
+	margin-right: -1.1rem;
 }
 
 .nav-links a {
@@ -201,6 +298,35 @@ nav ul,
 	color: var(--purple);
 }
 
+.nav-links a[aria-current="page"],
+.footer-links a[aria-current="page"] {
+	color: var(--purple);
+}
+
+.jump-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 1.5rem;
+	margin-top: 2rem;
+	font-family: var(--mono);
+	font-size: 0.78rem;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.jump-links a {
+	color: var(--muted);
+	transition: color 200ms ease;
+}
+
+.jump-links a:hover,
+.jump-links a:focus-visible {
+	color: var(--purple);
+}
+
+/* ==========================================================================
+   4. Layout and Sectioning
+   ========================================================================== */
 main {
 	width: min(100% - 3rem, 1200px);
 	margin-inline: auto;
@@ -211,42 +337,40 @@ section {
 	border-bottom: 1px solid var(--line);
 }
 
-h1,
-h2,
-h3,
-h4,
-p {
-	margin-top: 0;
+.section-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: 1rem 3rem;
+	margin-bottom: 3rem;
 }
 
-h1,
-h2,
-h3 {
-	font-weight: 500;
-	line-height: 1.06;
-	letter-spacing: -0.04em;
+.section-heading h2 {
+	margin: 0;
 }
 
-h1 {
-	max-width: 1000px;
-	margin-bottom: 1.5rem;
-	font-size: clamp(2.75rem, 6vw, 5rem);
+.section-heading p {
+	max-width: 380px;
+	margin: 0;
 }
 
-h2 {
+.group-heading {
 	margin-bottom: 2rem;
-	font-size: clamp(2.5rem, 6vw, 5.5rem);
 }
 
-h3 {
-	font-size: clamp(1.35rem, 2.5vw, 2rem);
+.group-heading h2 {
+	margin-bottom: 0.5rem;
 }
 
-p {
-	color: #aaaab0;
+.group-heading p {
+	max-width: 40rem;
+	margin: 0;
 }
 
-/* Hero */
+/* ==========================================================================
+   5. Hero!!!!!
+   ========================================================================== */
 .hero,
 #hero {
 	display: flex;
@@ -265,29 +389,8 @@ p {
 	z-index: 1;
 }
 
-.eyebrow,
-.tag,
-.tags,
-.label,
-.overline {
-	color: var(--muted);
-	font-family: var(--mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-}
-
-.eyebrow {
-	margin-bottom: 1.5rem;
-}
-
-.eyebrow::before {
-	display: inline-block;
-	width: 1.8rem;
-	height: 1px;
-	margin: 0 0.7rem 0.25rem 0;
-	background: currentColor;
-	content: '';
+.hero > header {
+	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.6);
 }
 
 .hero p,
@@ -305,18 +408,6 @@ p {
 	margin-top: 2.5rem;
 }
 
-.text-link {
-	padding-bottom: 0.15rem;
-	border-bottom: 1px solid var(--line);
-	font-size: 1.05rem;
-	font-weight: 600;
-}
-
-.text-link:hover {
-	border-color: var(--white);
-	color: var(--white);
-}
-
 .visual {
 	position: absolute;
 	inset: 0;
@@ -324,8 +415,6 @@ p {
 	pointer-events: none;
 }
 
-/* The planet sits on the right and the headline runs over it.
-   The text shadow keeps the headline readable where they overlap. */
 .hero-planet {
 	position: absolute;
 	top: 50%;
@@ -335,11 +424,18 @@ p {
 	transform: translateY(-50%);
 }
 
-.hero > header {
-	text-shadow: 0 2px 28px rgba(0, 0, 0, 0.6);
+.hero-stars {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 50%;
+	width: 100vw;
+	height: 100%;
+	transform: translateX(-50%);
+	-webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+	mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }
 
-/* Opening quote */
 .hero-quote {
 	margin: 0 0 2.5rem;
 }
@@ -369,40 +465,13 @@ p {
 	font-style: normal;
 }
 
-/* An invisible copy of the opening quote mark, so the second line
-   starts exactly under the "D" of "Do". */
 .quote-gap {
 	visibility: hidden;
 }
 
-/* Hidden on screen but still read by screen readers and search engines */
-.visually-hidden {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	margin: -1px;
-	padding: 0;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-	border: 0;
-}
-
-/* The starfield spans the full width of the screen, behind the whole hero,
-   and fades out at the bottom so it blends into the next section. */
-.hero-stars {
-	position: absolute;
-	top: 0;
-	bottom: 0;
-	left: 50%;
-	width: 100vw;
-	height: 100%;
-	transform: translateX(-50%);
-	-webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
-	mask-image: linear-gradient(to bottom, #000 65%, transparent);
-}
-
-/* Buttons */
+/* ==========================================================================
+   6. Form nonsense :(
+   ========================================================================== */
 .button,
 button,
 [type='button'],
@@ -431,26 +500,31 @@ button:hover,
 	background: transparent;
 }
 
-/* Section headings */
-.section-heading {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: end;
-	justify-content: space-between;
-	gap: 1rem 3rem;
-	margin-bottom: 3rem;
+.button:disabled {
+	cursor: wait;
+	opacity: 0.6;
 }
 
-.section-heading h2 {
-	margin: 0;
+input,
+textarea,
+select {
+	width: 100%;
+	padding: 0.85rem 1rem;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+	outline: none;
+	background: var(--surface);
 }
 
-.section-heading p {
-	max-width: 380px;
-	margin: 0;
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: rgba(255, 255, 255, 0.65);
 }
 
-/* Cards and projects */
+/* ==========================================================================
+   7. Projects page stuff and those 2 silly little cards on the home page
+   ========================================================================== */
 .card,
 article,
 .project,
@@ -474,6 +548,15 @@ article:hover,
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 	gap: 1.5rem;
+}
+
+.projects > a {
+	display: flex;
+}
+
+.projects > a .project {
+	flex: 1;
+	min-width: 0;
 }
 
 .project {
@@ -502,21 +585,23 @@ article:hover,
 
 .project .tags {
 	margin-top: 1.25rem;
+	color: var(--purple);
 }
 
-/* About */
-.about p {
-	max-width: 760px;
-	margin-bottom: 1.25rem;
-	font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+.project-group {
+	scroll-margin-top: 2rem;
 }
 
-.about p:last-child {
-	margin-bottom: 0;
+.project-links {
+	margin: 1.25rem 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
 }
 
-/* Heading and text on the left, photo on the right. The photo's top lines up
-   with the top of the heading. On phones: heading, photo, then text. */
+/* ==========================================================================
+   8. About me, the least interesting part of this webpage
+   ========================================================================== */
 .about {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -528,6 +613,16 @@ article:hover,
 	order: 0;
 }
 
+.about p {
+	max-width: 760px;
+	margin-bottom: 1.25rem;
+	font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+.about p:last-child {
+	margin-bottom: 0;
+}
+
 .about-text {
 	position: relative;
 	z-index: 1;
@@ -535,15 +630,10 @@ article:hover,
 	min-width: 0;
 }
 
-/* No outline: the photo fades into the page background at its bottom
-   (and, on wide screens, its left) edge. */
 .about-photo {
 	--box-offset: 0.75rem;
 	position: relative;
 	order: 1;
-	/* Below 900px: as wide as the text, centered, capped so it isn't huge on tablets.
-	   The width leaves room for the box that sticks out on the right, and the
-	   small left shift keeps photo and box centered together. */
 	left: calc(var(--box-offset) / -2);
 	width: calc(100% - var(--box-offset));
 	max-width: 440px;
@@ -553,7 +643,6 @@ article:hover,
 	transition: transform 200ms ease;
 }
 
-/* Same hover as the project cards: lifts 4px, outline brightens, fill lightens */
 .about-photo:hover {
 	transform: translateY(-4px);
 }
@@ -563,8 +652,6 @@ article:hover,
 	background-color: var(--surface-raised);
 }
 
-/* The grey box: a block offset up and to the right, sitting behind the photo
-   so the photo looks layered on top of it. */
 .about-photo::before {
 	position: absolute;
 	top: calc(var(--box-offset) * -1);
@@ -572,17 +659,13 @@ article:hover,
 	z-index: -1;
 	width: 70%;
 	height: 60%;
-	/* Same border and fill as the project cards */
 	border: 1px solid var(--line);
 	background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 55%), var(--surface);
-	/* Only the strip outside the photo is drawn, so the box never shows
-	   through the faded part of the image. */
 	transition: border-color 200ms ease, background-color 200ms ease;
 	clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - var(--box-offset)) 100%, calc(100% - var(--box-offset)) var(--box-offset), 0 var(--box-offset));
 	content: '';
 }
 
-/* The fade is on the image only, so the grey box stays solid. */
 .about-photo img {
 	display: block;
 	width: 100%;
@@ -592,45 +675,9 @@ article:hover,
 	mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
-@media (min-width: 900px) {
-	.about {
-		grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
-		grid-template-rows: auto 1fr;
-		align-items: start;
-		column-gap: 4rem;
-	}
-
-	.about h1,
-	.about h2 {
-		grid-column: 1;
-		grid-row: 1;
-	}
-
-	.about-text {
-		grid-column: 1;
-		grid-row: 2;
-	}
-
-	.about-photo {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		order: 0;
-		left: 0;
-		width: auto;
-		max-width: none;
-		--box-offset: 1.75rem;
-		margin: var(--box-offset) var(--box-offset) 0 -5rem; /* the left margin tucks the faded edge behind the text */
-	}
-
-	.about-photo img {
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(to bottom, #000 60%, transparent);
-		-webkit-mask-composite: source-in;
-		mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(to bottom, #000 60%, transparent);
-		mask-composite: intersect;
-	}
-}
-
-/* Contact */
+/* ==========================================================================
+   9. Contact page, formspree is bad so I will likely switch over in the future because it tends to think most submissions are spam womp womp
+   ========================================================================== */
 .contact {
 	border-bottom: 0;
 }
@@ -644,315 +691,6 @@ article:hover,
 	font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
-/* Forms */
-input,
-textarea,
-select {
-	width: 100%;
-	padding: 0.85rem 1rem;
-	border: 1px solid var(--line);
-	border-radius: 2px;
-	outline: none;
-	background: var(--surface);
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-	border-color: rgba(255, 255, 255, 0.65);
-}
-
-footer {
-	width: min(100% - 3rem, 1200px);
-	margin-inline: auto;
-	padding-block: 2rem;
-	border-top: 1px solid var(--line);
-	color: var(--muted);
-	font-family: var(--mono);
-	font-size: 0.75rem;
-}
-
-/* Footer: logo and name on the left, page links in the middle, copyright on the right */
-.footer-inner {
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
-	align-items: center;
-	gap: 1.5rem 2rem;
-}
-
-.footer-brand {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.7rem;
-	justify-self: start;
-	color: var(--white);
-	font-family: var(--sans);
-	font-size: 1.05rem;
-	font-weight: 600;
-	letter-spacing: 0.01em;
-}
-
-.footer-brand img {
-	width: auto;
-	height: 2rem;
-}
-
-.footer-links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.5rem 1.75rem;
-}
-
-.footer-links a {
-	color: var(--muted);
-	font-size: 0.8rem;
-	letter-spacing: 0.04em;
-}
-
-.footer-brand:hover,
-.footer-links a:hover,
-.footer-brand:focus-visible,
-.footer-links a:focus-visible {
-	color: var(--purple);
-}
-
-.footer-copy {
-	margin: 0;
-	justify-self: end;
-	color: var(--muted);
-}
-
-@media (max-width: 760px) {
-	.footer-inner {
-		grid-template-columns: 1fr;
-		justify-items: start;
-	}
-
-	.footer-links {
-		justify-content: flex-start;
-		gap: 0 1.5rem;
-	}
-
-	.footer-links a {
-		padding-block: 0.6rem;
-	}
-
-	.footer-copy {
-		justify-self: start;
-	}
-}
-
-:focus-visible {
-	outline: 2px solid var(--white);
-	outline-offset: 4px;
-}
-
-/* Tablets and below */
-@media (max-width: 900px) {
-	/* the planet sits partly off the edge; clip it so the page never scrolls sideways */
-	.hero {
-		min-height: 0;
-		overflow-x: clip;
-	}
-
-	.hero-planet {
-		right: -6%;
-		opacity: 0.4;
-	}
-
-	/* let the nav wrap instead of squeezing the name */
-	nav {
-		flex-wrap: wrap;
-		gap: 0.5rem 1.5rem;
-	}
-}
-
-@media (max-width: 640px) {
-	main,
-	footer {
-		width: min(100% - 2rem, 1200px);
-	}
-
-	nav {
-		flex-wrap: wrap;
-		min-height: 68px;
-		gap: 0.5rem 1rem;
-		padding-block: 0.75rem;
-		padding-inline: 1rem;
-		--nav-radius: 44px;
-	}
-
-	nav ul,
-	.nav-links {
-		flex-wrap: wrap;
-		gap: 0.25rem 0.1rem;
-		margin-right: -0.75rem;
-	}
-
-	.nav-links a {
-		padding: 0.6rem 0.75rem;
-	}
-
-	nav a,
-	header a {
-		font-size: 0.95rem;
-	}
-
-	.brand {
-		gap: 0.65rem;
-		font-size: 1.15rem;
-	}
-
-	.brand img {
-		height: 2.2rem;
-	}
-
-	section {
-		padding-block: 4rem;
-	}
-
-	.hero-planet {
-		right: -25%;
-		opacity: 0.3;
-	}
-}
-
-/* Hamburger menu: at 900px and below the links fold into a button.
-   It only applies when JavaScript is available (the "scripting" media query),
-   so without JavaScript the links simply stay visible. */
-.nav-toggle {
-	display: none;
-}
-
-@media (max-width: 900px) and (scripting: enabled) {
-	.nav-toggle {
-		display: inline-flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		gap: 5px;
-		width: 3rem;
-		min-height: 3rem;
-		padding: 0;
-		border: 2px solid var(--white);
-		border-radius: 50%;
-		color: var(--white);
-		background: #000;
-	}
-
-	.nav-toggle:hover,
-	.nav-toggle:focus-visible {
-		border-color: var(--purple);
-		color: var(--purple);
-		background: #000;
-	}
-
-	.nav-toggle .bar {
-		display: block;
-		width: 1.25rem;
-		height: 2px;
-		background: currentColor;
-		transition: transform 200ms ease, opacity 200ms ease;
-	}
-
-	.nav-toggle.is-open .bar:nth-child(1) {
-		transform: translateY(7px) rotate(45deg);
-	}
-
-	.nav-toggle.is-open .bar:nth-child(2) {
-		opacity: 0;
-	}
-
-	.nav-toggle.is-open .bar:nth-child(3) {
-		transform: translateY(-7px) rotate(-45deg);
-	}
-
-	/* the list drops below the logo and name, one link per row */
-	.nav-links {
-		display: none;
-		flex-direction: column;
-		align-items: stretch;
-		flex-wrap: nowrap;
-		width: 100%;
-		margin: 0;
-		padding-bottom: 0.5rem;
-		gap: 0.25rem;
-	}
-
-	.nav-links.is-open {
-		display: flex;
-	}
-
-	.nav-links a {
-		padding: 0.85rem 1.25rem;
-		font-size: 1.15rem;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
-	}
-}
-
-/* Back-to-top rocket: fixed in the bottom right corner */
-.to-top {
-	position: fixed;
-	right: max(1.25rem, env(safe-area-inset-right, 0px));
-	bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
-	z-index: 20;
-	display: grid;
-	width: 3.5rem;
-	height: 3.5rem;
-	place-items: center;
-	border: 2px solid var(--white);
-	border-radius: 50%;
-	color: var(--white);
-	background: #000;
-	transition: color 200ms ease, border-color 200ms ease, transform 200ms ease, opacity 200ms ease, visibility 200ms ease;
-}
-
-.to-top:hover,
-.to-top:focus-visible {
-	border-color: var(--purple);
-	color: var(--purple);
-	transform: translateY(-4px);
-}
-
-.rocket-flame {
-	opacity: 0.35;
-	transform-box: fill-box;
-	transform-origin: top center;
-	transition: opacity 200ms ease, transform 200ms ease;
-}
-
-.to-top:hover .rocket-flame,
-.to-top:focus-visible .rocket-flame {
-	opacity: 1;
-	transform: scaleY(1.35);
-}
-
-/* Hidden near the top of the page (only when JavaScript is available to reveal it) */
-@media (scripting: enabled) {
-	.to-top:not(.is-visible) {
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-		transform: translateY(0.5rem);
-	}
-}
-
-/* Current page in the navbar and footer */
-.nav-links a[aria-current="page"],
-.footer-links a[aria-current="page"] {
-	color: var(--purple);
-}
-
-/* Contact page: heading and intro on the left, form on the right */
 .contact-page {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -1030,20 +768,9 @@ footer {
 	color: #ff9a9a;
 }
 
-.button:disabled {
-	cursor: wait;
-	opacity: 0.6;
-}
-
-@media (min-width: 900px) {
-	.contact-page {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-		align-items: start;
-		gap: 5rem;
-	}
-}
-
-/* Resume page */
+/* ==========================================================================
+   10. Resume and Cover letter stuff
+   ========================================================================== */
 .resume-summary {
 	max-width: 36rem;
 	margin-bottom: 0;
@@ -1130,125 +857,17 @@ footer {
 	color: #aaaab0;
 }
 
-@media (min-width: 900px) {
-	.resume-section {
-		grid-template-columns: minmax(150px, 1fr) minmax(0, 3.2fr);
-		align-items: start;
-	}
-
-	.resume-skills div {
-		grid-template-columns: 11rem minmax(0, 1fr);
-	}
-
-	.resume-skills dt {
-		padding-top: 0.35rem;
-	}
-}
-
-/* Projects page, cover letter and reflection */
-.page-lead {
-	max-width: 40rem;
-	margin-bottom: 0;
-	font-size: clamp(1rem, 2vw, 1.25rem);
-}
-
-.section-more {
-	margin: 2rem 0 0;
-}
-
-.jump-links {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.6rem 1.5rem;
-	margin-top: 2rem;
-	font-family: var(--mono);
-	font-size: 0.78rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
-
-.jump-links a {
-	color: var(--muted);
-	transition: color 200ms ease;
-}
-
-.jump-links a:hover,
-.jump-links a:focus-visible {
-	color: var(--purple);
-}
-
-.project-group {
-	scroll-margin-top: 2rem;
-}
-
-.group-heading {
-	margin-bottom: 2rem;
-}
-
-.group-heading h2 {
-	margin-bottom: 0.5rem;
-}
-
-.group-heading p {
-	max-width: 40rem;
-	margin: 0;
-}
-
-.project-links {
-	margin: 1.25rem 0 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem 1.25rem;
-}
-
-.project-link-pending {
-	color: var(--muted);
-	font-family: var(--mono);
-	font-size: 0.72rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-}
-
-/* Placeholder for content that has not been added yet */
-.todo-note {
-	border-style: dashed;
-}
-
-.todo-note .tags {
-	color: var(--purple);
-}
-
 .letter {
 	max-width: 42rem;
+}
+
+.letter .letter-block {
+	margin-bottom: 1.75rem;
 }
 
 .letter p {
 	margin-bottom: 1.25rem;
 	font-size: clamp(1rem, 1.8vw, 1.15rem);
-}
-
-.letter .letter-sign {
-	margin-top: 2rem;
-}
-
-.reflection-outline {
-	max-width: 42rem;
-	padding: 1.75rem;
-}
-
-.reflection-outline ul {
-	margin: 1rem 0 0;
-	padding-left: 1.15rem;
-	color: #aaaab0;
-}
-
-.reflection-outline li {
-	margin-bottom: 0.5rem;
-}
-
-/* Cover letter layout: blank line between blocks, as in a business letter */
-.letter .letter-block {
-	margin-bottom: 1.75rem;
 }
 
 .letter-list {
@@ -1269,6 +888,7 @@ footer {
 }
 
 .letter .letter-sign {
+	margin-top: 2rem;
 	margin-bottom: 0;
 }
 
@@ -1278,7 +898,6 @@ footer {
 	font-style: italic;
 }
 
-/* Letterhead, as on the example letter */
 .letter .letter-name {
 	margin-bottom: 0.4rem;
 	color: var(--white);
@@ -1292,4 +911,336 @@ footer {
 .letter .letter-contact {
 	color: var(--muted);
 	font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   11. Footer and Back to Top Rocket ship go brrrr it's so cool, easily the best part of this webpage by far
+   ========================================================================== */
+footer {
+	width: min(100% - 3rem, 1200px);
+	margin-inline: auto;
+	padding-block: 2rem;
+	border-top: 1px solid var(--line);
+	color: var(--muted);
+	font-family: var(--mono);
+	font-size: 0.75rem;
+}
+
+.footer-inner {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 1.5rem 2rem;
+}
+
+.footer-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	justify-self: start;
+	color: var(--white);
+	font-family: var(--sans);
+	font-size: 1.05rem;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.footer-brand img {
+	width: auto;
+	height: 2rem;
+}
+
+.footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.5rem 1.75rem;
+}
+
+.footer-links a {
+	color: var(--muted);
+	font-size: 0.8rem;
+	letter-spacing: 0.04em;
+}
+
+.footer-brand:hover,
+.footer-links a:hover,
+.footer-brand:focus-visible,
+.footer-links a:focus-visible {
+	color: var(--purple);
+}
+
+.footer-copy {
+	margin: 0;
+	justify-self: end;
+	color: var(--muted);
+}
+
+.to-top {
+	position: fixed;
+	right: max(1.25rem, env(safe-area-inset-right, 0px));
+	bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+	z-index: 20;
+	display: grid;
+	width: 3.5rem;
+	height: 3.5rem;
+	place-items: center;
+	border: 2px solid var(--white);
+	border-radius: 50%;
+	color: var(--white);
+	background: #000;
+	transition: color 200ms ease, border-color 200ms ease, transform 200ms ease, opacity 200ms ease, visibility 200ms ease;
+}
+
+.to-top:hover,
+.to-top:focus-visible {
+	border-color: var(--purple);
+	color: var(--purple);
+	transform: translateY(-4px);
+}
+
+.rocket-flame {
+	opacity: 0.35;
+	transform-box: fill-box;
+	transform-origin: top center;
+	transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.to-top:hover .rocket-flame,
+.to-top:focus-visible .rocket-flame {
+	opacity: 1;
+	transform: scaleY(1.35);
+}
+
+@media (scripting: enabled) {
+	.to-top:not(.is-visible) {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(0.5rem);
+	}
+}
+
+/* ==========================================================================
+   12. Media Queries, my old friend
+   ========================================================================== */
+@media (min-width: 900px) {
+	.about {
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+		grid-template-rows: auto 1fr;
+		align-items: start;
+		column-gap: 4rem;
+	}
+
+	.about h1,
+	.about h2 {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.about-text {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	.about-photo {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		order: 0;
+		left: 0;
+		width: auto;
+		max-width: none;
+		--box-offset: 1.75rem;
+		margin: var(--box-offset) var(--box-offset) 0 -5rem;
+	}
+
+	.about-photo img {
+		-webkit-mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(to bottom, #000 60%, transparent);
+		-webkit-mask-composite: source-in;
+		mask-image: linear-gradient(to right, transparent, #000 55%), linear-gradient(to bottom, #000 60%, transparent);
+		mask-composite: intersect;
+	}
+
+	.contact-page {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		align-items: start;
+		gap: 5rem;
+	}
+
+	.resume-section {
+		grid-template-columns: minmax(150px, 1fr) minmax(0, 3.2fr);
+		align-items: start;
+	}
+
+	.resume-skills div {
+		grid-template-columns: 11rem minmax(0, 1fr);
+	}
+
+	.resume-skills dt {
+		padding-top: 0.35rem;
+	}
+}
+
+@media (max-width: 900px) {
+	.hero {
+		min-height: 0;
+		overflow-x: clip;
+	}
+
+	.hero-planet {
+		right: -6%;
+		opacity: 0.4;
+	}
+
+	nav {
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+	}
+}
+
+@media (max-width: 760px) {
+	.footer-inner {
+		grid-template-columns: 1fr;
+		justify-items: start;
+	}
+
+	.footer-links {
+		justify-content: flex-start;
+		gap: 0 1.5rem;
+	}
+
+	.footer-links a {
+		padding-block: 0.6rem;
+	}
+
+	.footer-copy {
+		justify-self: start;
+	}
+}
+
+@media (max-width: 640px) {
+	main,
+	footer {
+		width: min(100% - 2rem, 1200px);
+	}
+
+	nav {
+		flex-wrap: wrap;
+		min-height: 68px;
+		gap: 0.5rem 1rem;
+		padding-block: 0.75rem;
+		padding-inline: 1rem;
+		--nav-radius: 44px;
+	}
+
+	nav ul,
+	.nav-links {
+		flex-wrap: wrap;
+		gap: 0.25rem 0.1rem;
+		margin-right: -0.75rem;
+	}
+
+	.nav-links a {
+		padding: 0.6rem 0.75rem;
+	}
+
+	nav a,
+	header a {
+		font-size: 0.95rem;
+	}
+
+	.brand {
+		gap: 0.65rem;
+		font-size: 1.15rem;
+	}
+
+	.brand img {
+		height: 2.2rem;
+	}
+
+	section {
+		padding-block: 4rem;
+	}
+
+	.hero-planet {
+		right: -25%;
+		opacity: 0.3;
+	}
+}
+
+.nav-toggle {
+	display: none;
+}
+
+@media (max-width: 900px) and (scripting: enabled) {
+	.nav-toggle {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		width: 3rem;
+		min-height: 3rem;
+		padding: 0;
+		border: 2px solid var(--white);
+		border-radius: 50%;
+		color: var(--white);
+		background: #000;
+	}
+
+	.nav-toggle:hover,
+	.nav-toggle:focus-visible {
+		border-color: var(--purple);
+		color: var(--purple);
+		background: #000;
+	}
+
+	.nav-toggle .bar {
+		display: block;
+		width: 1.25rem;
+		height: 2px;
+		background: currentColor;
+		transition: transform 200ms ease, opacity 200ms ease;
+	}
+
+	.nav-toggle.is-open .bar:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.nav-toggle.is-open .bar:nth-child(2) {
+		opacity: 0;
+	}
+
+	.nav-toggle.is-open .bar:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	.nav-links {
+		display: none;
+		flex-direction: column;
+		align-items: stretch;
+		flex-wrap: nowrap;
+		width: 100%;
+		margin: 0;
+		padding-bottom: 0.5rem;
+		gap: 0.25rem;
+	}
+
+	.nav-links.is-open {
+		display: flex;
+	}
+
+	.nav-links a {
+		padding: 0.85rem 1.25rem;
+		font-size: 1.15rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
 }
